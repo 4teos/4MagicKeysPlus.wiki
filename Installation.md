@@ -19,7 +19,7 @@ Windows 11 24H2 or newer, x64. Installing the driver and starting the configurat
    - Right-click → **Update driver** → **Browse my computer** → **Let me pick from a list** → **Have Disk...**
    - Point to the `driver` folder (it holds `4MagicKeysPlus.inf`, `4MagicKeysPlus.sys` and the catalog)
 
-5. Copy the `app` folder to `C:\Program Files\4MagicKeysPlus`. The agent has to live there: with `uiAccess` it receives its hotkeys over elevated windows, and Windows starts such a program only when it is signed and in a protected folder. The apps carry the .NET runtime, so nothing else has to be installed.
+5. Copy the `app` folder to a folder of its own under `C:\Program Files`, for example `C:\Program Files\4MagicKeysPlus` (the commands on this page use that one). The agent has to live under Program Files: with `uiAccess` it receives its hotkeys over elevated windows, and Windows starts such a program only when it is signed and in a protected folder. The apps carry the .NET runtime, so nothing else has to be installed.
 
 6. Put the default settings of the keyboard models into the registry, if you want a keyboard to start with them (Administrative command prompt; see [Default Settings](Default-Settings)):
 
@@ -46,7 +46,7 @@ gh attestation verify .\4MagicKeysPlus-<version>-win-x64.zip --repo 4teos/4Magic
 
 ## Updating
 
-Do the same with the new archive: start its `sign.cmd` (it reuses the key), update the driver through Device Manager the way step 4 describes, stop the agent and the app, and replace the contents of `C:\Program Files\4MagicKeysPlus` with the new `app` folder. Every installed driver version stays in the driver store as a package of its own; uninstalling removes all of them.
+Do the same with the new archive: start its `sign.cmd` (it reuses the key), update the driver through Device Manager the way step 4 describes, stop the agent and the app, and replace the contents of the folder under Program Files that holds the app (`C:\Program Files\4MagicKeysPlus` in the examples) with the new `app` folder. Every installed driver version stays in the driver store as a package of its own; uninstalling removes all of them.
 
 ## Uninstalling
 
