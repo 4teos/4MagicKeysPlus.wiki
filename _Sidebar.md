@@ -2,6 +2,7 @@
 
 **Using it**
 - [Installation](Installation)
+- [Manual Uninstall](Manual-Uninstall)
 - [Features](Features)
 - [Agent and Configuration App](Agent-and-Configuration-App)
 - [Keyboard Profiles](Keyboard-Profiles)

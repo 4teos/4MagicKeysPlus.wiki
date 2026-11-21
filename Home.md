@@ -5,6 +5,7 @@ Developer notes for [4MagicKeys+](https://github.com/4teos/4MagicKeysPlus), the 
 ## Using it
 
 - [Installation](Installation): from the release archive, updating, uninstalling
+- [Manual Uninstall](Manual-Uninstall): removing everything by hand, in order
 - [Features](Features)
 - [Agent and Configuration App](Agent-and-Configuration-App)
 - [Keyboard Profiles](Keyboard-Profiles)
