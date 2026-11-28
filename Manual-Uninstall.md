@@ -1,3 +1,5 @@
+If 4MagicKeys+ was installed with the installer, uninstall it through **Settings → Apps → 4MagicKeys+** instead: the uninstaller does all of this. This page is for an installation from the release archive, or for what an uninstaller could not remove.
+
 Keep the order. The driver is registered as a filter on every keyboard device it was installed for, so when its registry key or its file is deleted while a keyboard still lists it, Windows cannot start that keyboard.
 
 1. Close the configuration app and the agent (Task Manager → `4MagicKeysPlusAgent` → End task). Turn **Start with Windows** off on the Settings screen of the app first.

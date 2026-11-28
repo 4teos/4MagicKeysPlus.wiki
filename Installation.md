@@ -1,6 +1,14 @@
 Windows 11 24H2 or newer, x64. Installing the driver and starting the configuration app need administrator rights.
 
-**DISCLAIMER:** The driver is signed with a self-signed (test) certificate that `sign.cmd` makes on your computer. Windows will not allow the driver installation unless running in **TESTSIGNING** mode. Permanently running Windows in TESTSIGNING mode leaves your system open to potential security risks. Any consequence is solely your own responsibility. 4MagicKeys+ is ***free software*** that you build and/or use completely ***at your own risk.*** If your system runs UEFI with **Secure Boot** enabled, you will need to disable **Secure Boot** in BIOS first.
+**DISCLAIMER:** The driver is signed with a self-signed (test) certificate that the installer (or `sign.cmd`) makes on your computer. Windows will not load the driver unless running in **TESTSIGNING** mode, see [Test-Signing Mode](Test-Signing). Permanently running Windows in TESTSIGNING mode leaves your system open to potential security risks. Any consequence is solely your own responsibility. 4MagicKeys+ is ***free software*** that you build and/or use completely ***at your own risk.*** If your system runs UEFI with **Secure Boot** enabled, you will need to disable **Secure Boot** in BIOS first.
+
+## With the installer
+
+1. Download `4MagicKeysPlus-<version>-setup.exe` from [Releases](https://github.com/4teos/4MagicKeysPlus/releases) and start it. It is not signed, so Windows SmartScreen may warn about an unknown publisher (**More info** → **Run anyway**). To check the download first, see [Verifying the download](#verifying-the-download).
+2. When TESTSIGNING is off, Setup shows a page about it and turns it on; the driver starts working after the restart Setup asks for at the end.
+3. Setup copies the apps to `C:\Program Files\4MagicKeysPlus` (or the folder you choose), makes the signing certificate the same way `sign.cmd` does and signs the driver and the agent with it, installs the driver on the keyboards, puts the default settings of the keyboard models into the registry and, if you leave the box checked, starts the agent with Windows.
+
+A newer installer updates an installed version in place, the settings stay. Uninstall through **Settings → Apps → 4MagicKeys+**: it removes everything the [Manual Uninstall](Manual-Uninstall) page lists, in that order, and can also turn TESTSIGNING off and remove the settings of the app for all Windows users.
 
 ## From the release archive
 
@@ -31,14 +39,14 @@ Windows 11 24H2 or newer, x64. Installing the driver and starting the configurat
 
 ## Verifying the download
 
-The archive comes with a `.sha256` file. In PowerShell, the hash of the zip has to be the one in that file:
+The installer and the archive each come with a `.sha256` file. In PowerShell, the hash of the file has to be the one in its `.sha256` file (the same for `4MagicKeysPlus-<version>-setup.exe`):
 
 ```powershell
 (Get-FileHash .\4MagicKeysPlus-<version>-win-x64.zip -Algorithm SHA256).Hash
 Get-Content .\4MagicKeysPlus-<version>-win-x64.zip.sha256
 ```
 
-The release is also built by GitHub Actions from the commit it is made for, and the archive has a signed build provenance attestation. With the [GitHub CLI](https://cli.github.com/) it is checked like this:
+The release is also built by GitHub Actions from the commit it is made for, and the installer and the archive have a signed build provenance attestation. With the [GitHub CLI](https://cli.github.com/) it is checked like this:
 
 ```
 gh attestation verify .\4MagicKeysPlus-<version>-win-x64.zip --repo 4teos/4MagicKeysPlus

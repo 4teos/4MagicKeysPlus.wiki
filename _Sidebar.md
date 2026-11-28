@@ -2,6 +2,7 @@
 
 **Using it**
 - [Installation](Installation)
+- [Test-Signing Mode](Test-Signing)
 - [Manual Uninstall](Manual-Uninstall)
 - [Features](Features)
 - [Agent and Configuration App](Agent-and-Configuration-App)
