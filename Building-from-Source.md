@@ -4,7 +4,7 @@ Requirements:
 - A Windows SDK whose build number matches your installed WDK build number exactly (e.g. both `10.0.28000.x`)
 - The .NET 10 SDK for the agent, the configuration app and their tests
 
-This project currently targets KMDF 1.35, which ships with the latest WDK (`10.0.28000.x`, for Visual Studio 2026) - it won't build against an older WDK/SDK pair (e.g. the `10.0.26100.x` kit that ships for Visual Studio 2022) without changes. If you want to build on Visual Studio 2022 instead, either install the latest WDK/SDK alongside it, or lower `KMDF_VERSION_MAJOR`/`KMDF_VERSION_MINOR` in `4MagicKeysPlusDriver\4MagicKeysPlusDriver.vcxproj` to a version your installed WDK actually provides (check `C:\Program Files (x86)\Windows Kits\10\Lib\wdf\kmdf\x64\` for the KMDF versions installed on your machine).
+The driver targets KMDF 1.31, the framework version built into Windows 10 version 2004 (20H1) and later, so it loads on Windows 10 2004 and newer (`ExAllocatePool2` sets the same floor). Do not raise it without a reason: a driver does not load on a Windows whose built-in KMDF is older than the one it was built for. The project is set to the WDK/SDK `10.0.28000.x` (`WindowsTargetPlatformVersion` in `4MagicKeysPlusDriver\4MagicKeysPlusDriver.vcxproj`, Visual Studio 2026). To build on Visual Studio 2022 instead, install that WDK/SDK alongside it.
 
 Build the `4MagicKeysPlusDriver` project for x64 (Debug or Release). The .NET projects build with `dotnet build`, or from the solution in Visual Studio.
 

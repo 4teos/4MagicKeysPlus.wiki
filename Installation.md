@@ -1,4 +1,4 @@
-Windows 11 24H2 or newer, x64. Installing the driver and starting the configuration app need administrator rights.
+Windows 10 version 2004 (20H1) or newer, x64; tested on Windows 11. Installing the driver and starting the configuration app need administrator rights.
 
 **DISCLAIMER:** The driver is signed with a self-signed (test) certificate that the installer (or `sign.cmd`) makes on your computer. Windows will not load the driver unless running in **TESTSIGNING** mode, see [Test-Signing Mode](Test-Signing). Permanently running Windows in TESTSIGNING mode leaves your system open to potential security risks. Any consequence is solely your own responsibility. 4MagicKeys+ is ***free software*** that you build and/or use completely ***at your own risk.*** If your system runs UEFI with **Secure Boot** enabled, you will need to disable **Secure Boot** in BIOS first.
 
