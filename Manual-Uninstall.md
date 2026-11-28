@@ -37,14 +37,14 @@ Keep the order. The driver is registered as a filter on every keyboard device it
    | the driver file, if it is still there | `C:\Windows\System32\drivers\4MagicKeysPlus.sys` |
    | the apps | `C:\Program Files\4MagicKeysPlus`, or the folder under Program Files that you chose |
    | the signing key and its `README.txt` | `C:\ProgramData\4MagicKeysPlusSigning` |
-   | the signing certificate `CN=4MagicKeysPlus local signing` | the Local Machine stores **Trusted Root Certification Authorities** and **Trusted Publishers** |
+   | the signing certificate `CN=4MagicKeysPlus local signing` | the Local Machine stores **Trusted Root Certification Authorities**, **Trusted Publishers** and **Intermediate Certification Authorities** (Windows puts a copy there when the certificate is created) |
 
    ```
    reg delete "HKLM\SYSTEM\CurrentControlSet\Services\4MagicKeysPlus" /f
    del "%SystemRoot%\System32\drivers\4MagicKeysPlus.sys"
    rd /s /q "C:\Program Files\4MagicKeysPlus"
    rd /s /q "C:\ProgramData\4MagicKeysPlusSigning"
-   powershell -NoProfile -Command "Get-ChildItem Cert:\LocalMachine\Root, Cert:\LocalMachine\TrustedPublisher | Where-Object Subject -eq 'CN=4MagicKeysPlus local signing' | Remove-Item"
+   powershell -NoProfile -Command "Get-ChildItem Cert:\LocalMachine\Root, Cert:\LocalMachine\TrustedPublisher, Cert:\LocalMachine\CA | Where-Object Subject -eq 'CN=4MagicKeysPlus local signing' | Remove-Item"
    ```
 
 6. For every Windows user who started the app or the agent, in a command prompt of that user: the settings of the app, the autostart entries and the agent log.
